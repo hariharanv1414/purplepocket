@@ -1,0 +1,6 @@
+{
+  "syslog_host": "",
+  "syslog_port": 514,
+  "esp32_port": "/dev/ttyUSB0",
+  "ingest_token": ""
+}

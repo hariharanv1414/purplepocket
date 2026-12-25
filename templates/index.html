@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Purple Pocket</title>
+<style>
+:root{--bg:#050507;--card:#0e0e13;--card2:#15151c;--line:#22222d;--ink:#f4f4f8;--mute:#8b8b9e;--v:#8b5cf6;--v2:#a78bfa;--lime:#a3e635;--coral:#ff5a3c;--amber:#ffa23a;--cyan:#22d3ee}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(60% 40% at 15% 0%,rgba(139,92,246,.12),transparent),var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}.mute{color:var(--mute)}small{display:block;color:var(--mute);font-size:12px}
+#top{display:flex;align-items:center;gap:14px;padding:12px 18px}
+.brand{font-weight:700;font-size:17px;white-space:nowrap}.brand b{color:var(--v2)}
+#nav{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 auto}
+#nav button{padding:7px 15px;border-radius:999px;color:var(--mute);font-size:13px;white-space:nowrap}
+#nav button.on{background:var(--ink);color:#0a0a0f;font-weight:650}
+.right{display:flex;align-items:center;gap:12px}#clock{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--mute)}
+.st i{width:8px;height:8px;border-radius:50%;background:#4a4a5c}.st.on i{background:var(--lime);animation:p 1.6s infinite}
+@keyframes p{50%{box-shadow:0 0 0 6px rgba(163,230,53,.0);opacity:.5}}
+main{flex:1;overflow-y:auto;padding:0 18px 18px;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+.tb{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px;gap:10px}.tb h1{margin:0;font-size:21px;font-weight:600}.tb p{margin:0;color:var(--mute);font-size:13px}
+.cta{background:linear-gradient(135deg,#8b5cf6,#6d28d9);border:1px solid var(--v2);border-radius:12px;padding:9px 20px;font-weight:650;box-shadow:0 0 26px rgba(139,92,246,.35);white-space:nowrap}
+.cta.stop{background:#240d0b;border-color:var(--coral);color:var(--coral);box-shadow:none}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;position:relative;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.c>h3{margin:0 0 8px;font-size:14px;font-weight:550;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ov{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(220px,1fr) minmax(210px,1fr);gap:12px;min-height:calc(100% - 56px)}
+.kpi{grid-column:span 3;cursor:pointer}.kpi .v{font-size:36px;font-weight:600;line-height:1.1;margin:10px 0 6px}
+.go{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid #2c2c3a;color:var(--ink)}
+.chip{display:inline-block;padding:1px 9px;border-radius:7px;font-size:12px;font-weight:700}.chip.up{background:var(--lime);color:#10200a}.chip.down{background:var(--coral);color:#fff}.chip.flat{background:#2a2a36;color:var(--ink)}
+.spark{margin-top:6px;height:26px}
+.heat{grid-column:10/13;grid-row:1/3}.chartc{grid-column:1/7}.latest{grid-column:7/10}.insight{grid-column:1/4}.donutc{grid-column:4/10}.gaugec{grid-column:10/13}
+.hm{flex:1;display:grid;grid-template-columns:30px repeat(7,1fr);grid-template-rows:repeat(6,minmax(12px,1fr)) 16px;gap:4px;min-height:0}.hm small{font-size:10px;align-self:center}
+.hm i{border-radius:6px;display:block}.h0{background:repeating-linear-gradient(135deg,#1c1c25 0 3px,#101016 3px 6px)}.h1{background:#4c3a8c}.h2{background:var(--v)}.h3{background:var(--coral)}
+.lg{display:flex;gap:10px;font-size:11px;color:var(--mute);margin-bottom:8px;flex-wrap:wrap}.lg span{display:flex;align-items:center;gap:4px}.lg i{width:10px;height:10px;border-radius:3px;display:block}
+.share{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px;margin:10px 0 6px}.share i{display:block}
+.trio{display:flex;justify-content:space-between}.trio b{font-size:19px;font-weight:600;display:block}
+.note{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mute);margin-top:8px}.note b{color:var(--ink)}
+.tabs{display:flex;gap:4px}.tabs button{padding:3px 11px;border-radius:999px;font-size:12px;color:var(--mute);border:1px solid var(--line)}.tabs button.on{background:var(--ink);color:#0a0a0f;border-color:var(--ink)}
+.chart{flex:1;min-height:0;position:relative}.chart svg{display:block}.pt .m{opacity:0;pointer-events:none}.pt:hover .m{opacity:1}
+.empty{color:var(--mute);text-align:center;padding:24px 8px}
+.li{display:flex;gap:10px;align-items:center;padding:8px 6px;border-radius:10px;cursor:pointer}.li:hover,.row.cl:hover{background:var(--card2)}
+.sv{width:9px;height:9px;border-radius:50%;flex:none;background:var(--v2)}.sv.high{background:var(--coral)}.sv.med{background:var(--amber)}.sv.low{background:var(--lime)}
+.grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.insight{background:linear-gradient(140deg,#6d28d9 0%,#a21caf 55%,#fb7185 120%);border:0;justify-content:space-between}
+.insight .tag{align-self:flex-start;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-size:12px}
+.insight .tx{font-size:19px;line-height:1.3;font-weight:500}.hl{background:rgba(255,255,255,.22);border-radius:999px;padding:0 9px}.lk{text-decoration:underline;cursor:pointer;font-weight:650}
+.segs{display:flex;gap:4px}.segs i{flex:1;height:14px;border-radius:5px;background:rgba(255,255,255,.2)}.segs i.on{background:#fff}
+.donut{display:flex;gap:18px;align-items:center;flex:1;min-height:0}.dn{position:relative;height:100%;max-height:200px;aspect-ratio:1;flex:none}.dn b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:26px;font-weight:600;line-height:1.1}.dn small{font-weight:400}
+.lgd{flex:1;min-width:0}.lgd div{display:flex;align-items:center;gap:8px;padding:2px 0}.lgd i{width:9px;height:9px;border-radius:50%;flex:none}.lgd b{margin-left:auto;font-weight:600}
+.gz{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}.gz svg{width:100%;max-height:150px}.gz .big{position:absolute;bottom:6px;text-align:center;font-size:34px;font-weight:600;line-height:1}
+.pl{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:650;background:#ffffff14;color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#fff) 18%,transparent)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#4a4a5c}.dot.Excellent,.dot.Good{background:var(--lime)}.dot.Fair{background:var(--amber)}.dot.Poor{background:var(--coral)}
+.rb{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:7px}.rb i{display:block;height:100%;border-radius:3px}
+.row{display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.4fr .7fr .8fr 18px;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}.row.cl{cursor:pointer}.row.h{color:var(--mute);font-size:12px}
+.row.al{grid-template-columns:8px 3fr 1.2fr 70px 18px}.row.ap{grid-template-columns:2fr .8fr .6fr 1.2fr 1.4fr auto}.row.vl{grid-template-columns:60px 2fr 1.4fr 1fr 18px}
+.nm{display:flex;align-items:center;gap:10px;min-width:0}.nm>div{min-width:0}.nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex:none;background:color-mix(in srgb,var(--c) 16%,#0e0e13)}
+.chev{color:var(--mute);font-size:18px}
+.fl{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center}.fl button{padding:5px 13px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:13px}.fl button.on{background:var(--ink);color:#0a0a0f;border-color:var(--ink)}
+.fl input{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:6px 14px;font:inherit;width:220px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stack{display:flex;flex-direction:column;gap:12px}
+.bars{display:flex;gap:6px;align-items:flex-end;height:110px;margin:6px 0}.bars>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mute)}.bars i{width:100%;border-radius:6px 6px 0 0;min-height:4px;display:block}
+.btn{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:13px;display:inline-block}.btn.pri{background:var(--v);border-color:var(--v)}
+#bk{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s;z-index:19}#bk.on{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:#0a0a0f;border-left:1px solid var(--line);transform:translateX(102%);transition:transform .22s;z-index:20;overflow-y:auto;padding:18px 20px 40px}#dr.on{transform:none}
+#dr h2{margin:0;font-size:21px}#dr h4{margin:20px 0 8px;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.hd{display:flex;gap:14px;align-items:center}.x{float:right}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px}.stats b{display:block;font-size:20px;font-weight:600}
+dl{display:grid;grid-template-columns:120px 1fr;gap:5px 10px;margin:0}dt{color:var(--mute)}dd{margin:0;word-break:break-word}
+.it{padding:9px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}.tl div{position:relative;padding:3px 0}.tl div::before{content:"";position:absolute;left:-20px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--v)}
+@media(max-width:1000px){.ov{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+.ov>*{grid-column:auto!important;grid-row:auto!important;min-height:210px}.g4{grid-template-columns:1fr 1fr}.g3,.g2{grid-template-columns:1fr}
+.row{grid-template-columns:2fr 1fr 1fr 18px}.row>:nth-child(2),.row>:nth-child(5),.row>:nth-child(6){display:none}.row.al{grid-template-columns:8px 3fr 70px 18px}.row.al>:nth-child(3){display:none}
+#nav button{padding:7px 10px}.brand span{display:none}.stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){ #dr,#bk{transition:none}.st.on i{animation:none}}
+
+/* ---- small touchscreen mode (480x320 or 320x480): everything fits, no scrolling ---- */
+body.sm,body.sm *{cursor:none!important;-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.sm{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:minmax(0,1fr);position:fixed;inset:0;overflow:hidden;font-size:12px;touch-action:manipulation}
+.sm #top{display:contents}
+.sm .brand,.sm .right{display:none}
+.sm #nav{flex-direction:column;border-radius:0;margin:0;border-width:0 1px 0 0;background:#0b0b10;padding:4px 3px;gap:3px;justify-content:space-between}
+.sm #nav button{flex:1;padding:0;font-size:19px;border-radius:10px}
+.sm .nl{display:none}
+.sm main{padding:5px calc(6px + var(--fr,0px)) calc(5px + var(--fb,0px)) 6px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.sm .tb{margin:0 0 5px;flex:none}.sm .tb h1{font-size:15px}
+.sm .tb p{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.sm .cta{padding:7px 18px;min-height:36px;box-shadow:none}
+.sm .c{padding:7px 9px;border-radius:12px}.sm .c>h3{font-size:11px;margin:0 0 4px}
+.sm .vw{flex:1;min-height:0;display:grid;gap:5px}.sm .vw.col{display:flex;flex-direction:column;gap:0}
+.sm .ovs{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:90px minmax(0,1fr)}
+.sm .ovs>.c{grid-column:auto;grid-row:auto}
+.sm .ovs .alc{grid-column:span 2}
+.sm .kpi .v{font-size:23px;margin:2px 0}.sm .chip{font-size:10px;padding:0 6px}
+.sm .gz svg{max-height:70px}.sm .gz .big{font-size:20px}
+.sm .alc .li{padding:4px 2px}.sm .alc small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.sm .sl{flex:1;min-height:0;overflow:hidden}
+.sm .srow{display:flex;align-items:center;gap:8px;height:42px;margin-bottom:3px;padding:0 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sm .srow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.sm .srow small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm .srow .ic{width:28px;height:28px;font-size:15px;border-radius:9px}.sm .srow .rb{width:36px}
+.sm .btn.sb{padding:6px 10px;min-height:30px;font-size:11px}
+.sm .pgr{display:flex;justify-content:space-between;align-items:center;gap:6px;height:38px;flex:none}.sm .pgr .btn{min-height:34px;padding:6px 14px}
+.sm .fl{margin:0 0 4px;gap:4px;flex:none}.sm .fl button{padding:6px 14px;min-height:30px}
+.sm .sys{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:84px minmax(0,1fr)}
+.sm .sys .ch2,.sm .sys .sn2{grid-column:span 2}
+.sm .sys .gz .big{font-size:14px;bottom:2px}.sm .sys .gz svg{max-height:46px}
+.sm #dr{width:100%;padding:6px 8px;overflow:hidden;display:flex;flex-direction:column}
+.sm .dbar{display:flex;gap:6px;align-items:center;flex:none;margin-bottom:4px}.sm .dbar .sp{flex:1}.sm .dbar .btn{min-height:34px;padding:6px 14px}
+.sm .dsc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:24px}.sm .dsc .x{display:none}
+.sm #dr h2{font-size:16px}.sm .hd svg{width:54px;height:54px}.sm dl{grid-template-columns:100px 1fr}.sm .stats b{font-size:16px}.sm .stats{grid-template-columns:repeat(4,1fr)}
+.sm button:active,.sm .srow:active,.sm .c:active{filter:brightness(1.5)}
+@media(orientation:portrait){
+.sm .ovs{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:minmax(90px,auto)}
+.sm .ovs .alc{grid-column:1/-1;min-height:160px}
+.sm .sys{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:minmax(86px,auto)}
+.sm .sys .ch2,.sm .sys .sn2{grid-column:1/-1;min-height:150px}
+.sm .sys .ch2{display:none}
+.sm .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header id="top"><div class="brand"><b>◆</b> <span>Purple Pocket</span></div><nav id="nav"></nav><div class="right"><span class="st" id="st"><i></i><em></em></span><span id="clock"></span></div></header>
+<main id="main"></main>
+<div id="bk"></div><aside id="dr"></aside>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})});
+const LV={critical:"#ff5a3c",high:"#ffa23a",medium:"#a78bfa",low:"#a3e635",unscanned:"#3a3a48"};
+const TY={router:["🌐","Router","#22d3ee"],phone:["📱","Phone or tablet","#a78bfa"],computer:["💻","Computer","#a3e635"],printer:["🖨️","Printer","#ffa23a"],media:["📺","Media device","#ff5a3c"],camera:["📷","Camera","#f472b6"],unknown:["❔","Unidentified","#5a5a6e"]};
+const NAV=[["overview","◉","Overview"],["devices","▤","Devices"],["alerts","▲","Alerts"],["wireless","◠","Wireless"],["vulns","✦","Vulnerabilities"],["system","⚙","System"]];
+const MITRE={"T1557":"Adversary-in-the-Middle","T1557.002":"ARP Cache Poisoning","T1557.003":"DHCP Spoofing","T1200":"Hardware Additions","T1190":"Exploit Public-Facing Application","T1046":"Network Service Discovery"};
+const WHY={rogue_ap:["Someone may be copying your Wi-Fi name so devices connect to them and their traffic can be read.","If you did not add a router, extender or mesh node, find and remove it and change your Wi-Fi password. If it is yours, tap “This is mine” on the Wireless screen."],
+lookalike:["A nearby network has a name very close to yours, a common trick to catch people who connect by mistake.","Do not connect to it. Check that no one on your network has joined it."],
+arp_spoof:["Two devices claim the same address. Attackers use this to sit between a device and the router.","Check the two hardware addresses in the details. If neither is expected, disconnect the unknown one and review your switch or router."],
+spoof:["A known address is now used by a different hardware address.","It may just be a replaced device. If not, find who took the address on your router’s client list."],
+rogue_dhcp:["A second DHCP server is answering devices. It can hand out wrong gateways or DNS servers.","Find the second server (often a plugged-in router or access point) and disconnect it."],
+new_device:["A device joined that this system has not seen before.","Open it to check the maker and type. If you do not recognise it, remove it from your router."],
+ble_unknown:["A Bluetooth device with a fixed address appeared after the learning period.","If it is yours, tap Trust on the Wireless screen. Otherwise look for the device nearby."],
+ble_change:["A Bluetooth device changed its advertised name.","Usually a settings change. If the device is not yours, treat it as suspicious."],
+ble_flood:["Many Bluetooth addresses appeared at once, which can be interference or an attack tool.","Check for new gadgets nearby and watch whether it repeats."],
+ble_gone:["A device you marked as trusted stopped being seen.","Check it is powered on and in range."],
+sensor_offline:["The ESP32 Bluetooth sensor is not responding.","Check the USB cable and port, then replug it."],
+kev:["Attackers are actively using this vulnerability in the real world, according to CISA.","Update or patch the affected device first, before anything else."],
+finding:["A risky setting or service was found on this device.","Open the device to see the exact finding and the fix."],
+cve:["A very severe known vulnerability matches software on this device.","Update the software on the device."],
+port_scan:["A device tried many ports on the Pi in a short time, which is how attackers map a target.","Find out which device it is. If you did not run a scan, investigate it."],
+change:["Something about a device changed since the last scan (name, system, or open ports).","If you did not change it, check the device."],
+health:["The Pi itself is under strain.","Check ventilation, free storage, or restart heavy services."]};
+let S=null,X=null,W=null,view="overview",ctab="online",sel=null,selA=null,flt={dev:"all",al:"all",q:""},T=[],lastT=0,sig="";
+const now=()=>Date.now()/1000;
+const ago=ts=>{if(!ts)return"never";const m=Math.round((now()-ts)/60);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
+const clk=ts=>new Date(ts*1000).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+setInterval(()=>$("#clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),1000);
+const lvl=d=>d.deep?d.risk_level:"unscanned";
+const title=d=>d.hostname||d.model||(d.make?d.make+" device":TY[d.dtype][1]);
+const sub=d=>[d.make,d.model,(d.os_name||"").replace(/^Microsoft /,"").slice(0,30)].filter(Boolean).join(" · ")||TY[d.dtype][1];
+function link(d){if(d.rtt==null)return{l:"Poor",t:"No reply"};const l=d.loss>=20?"Poor":d.rtt<5?"Excellent":d.rtt<20?"Good":d.rtt<60?"Fair":"Poor";return{l,t:`${d.rtt.toFixed(1)} ms`+(d.loss?`, ${d.loss}% loss`:"")}}
+const pill=(t,c)=>`<span class="pl" style="--c:${c}">${esc(t)}</span>`;
+const sevc=s=>s==="high"?LV.critical:s==="med"?LV.high:LV.low;
+const rbar=d=>`<span class="rb"><i style="width:${d.deep?d.risk:0}%;background:${LV[lvl(d)]}"></i></span>${d.deep?d.risk:"–"}`;
+const empty=t=>`<div class="empty">${t}</div>`;
+const spark=(a,c)=>{if(a.length<2)return"";const m=Math.max(...a,1),n=a.length;return`<svg class="spark" viewBox="0 0 100 26" preserveAspectRatio="none" width="100%" height="26"><polyline points="${a.map((v,i)=>`${i/(n-1)*100},${24-v/m*22}`).join(" ")}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
+function donut(parts){const t=parts.reduce((a,p)=>a+p[0],0)||1,r=38,c=2*Math.PI*r;let o=0;return`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#1b1b24" stroke-width="14"/>`+parts.filter(p=>p[0]).map(([v,col])=>{const l=Math.max(0,v/t*c-2.5),s=`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${l} ${c-l}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=v/t*c;return s}).join("")+"</svg>"}
+function arc(p,n=28){let s="";for(let i=0;i<n;i++){const f=i/(n-1),a=Math.PI*(1+f),x1=110+60*Math.cos(a),y1=104+60*Math.sin(a),x2=110+92*Math.cos(a),y2=104+92*Math.sin(a),on=p!=null&&f<=p/100,col=f<.4?"#ff5a3c":f<.7?"#ffa23a":"#a3e635";s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?col:"#23232d"}" stroke-width="7" stroke-linecap="round"/>`}return`<svg viewBox="0 0 220 112">${s}</svg>`}
+const segs=(pct,n=10)=>`<div class="segs">${Array.from({length:n},(_,i)=>`<i class="${i<Math.round(pct/100*n)?"on":""}"></i>`).join("")}</div>`;
+const ring=(v,col,txt)=>`<svg viewBox="0 0 100 100" width="84" height="84"><circle cx="50" cy="50" r="40" fill="none" stroke="#22222d" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${v*2.513} 251.3" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">${txt}</text></svg>`;
+
+function chart(el){const k=el.dataset.k,a=k==="online"?T.map(t=>t.online):X?X.series.map(s=>s[k]||0):[],w=el.clientWidth,h=el.clientHeight;
+ if(a.length<2||w<60||h<60){el.innerHTML=empty("Collecting data…");return}
+ const col={online:"#a78bfa",cpu:"#22d3ee",ram:"#a3e635",temp:"#ff5a3c"}[k],u={online:"",cpu:"%",ram:"%",temp:"°C"}[k];
+ const mx=Math.max(k==="online"?2:10,...a)*1.2,pl=30,pb=18,pt=10,pr=6,iw=w-pl-pr,ih=h-pb-pt,xx=i=>pl+i/(a.length-1)*iw,yy=v=>pt+ih-v/mx*ih,pts=a.map((v,i)=>`${xx(i).toFixed(1)},${yy(v).toFixed(1)}`).join(" ");
+ const grid=[0,.5,1].map(f=>{const y=pt+ih-f*ih;return`<line x1="${pl}" x2="${w-pr}" y1="${y}" y2="${y}" stroke="#22222d"/><text x="${pl-5}" y="${y+3}" text-anchor="end" fill="#8b8b9e" font-size="10">${Math.round(mx*f)}</text>`}).join("");
+ const hit=a.map((v,i)=>{const x=xx(i),bw=String(v).length*8+26,bx=Math.min(Math.max(x-bw/2,pl),w-pr-bw),by=Math.max(0,yy(v)-34);return`<g class="pt"><rect x="${x-iw/a.length/2}" y="0" width="${iw/a.length}" height="${h}" fill="transparent"/><line class="m" x1="${x}" x2="${x}" y1="${pt}" y2="${pt+ih}" stroke="${col}" stroke-opacity=".5"/><circle class="m" cx="${x}" cy="${yy(v)}" r="4" fill="#fff"/><g class="m"><rect x="${bx}" y="${by}" width="${bw}" height="22" rx="11" fill="#fff"/><text x="${bx+bw/2}" y="${by+15}" text-anchor="middle" font-size="12" font-weight="700" fill="#0a0a0f">${v}${u}</text></g></g>`}).join("");
+ el.innerHTML=`<svg width="${w}" height="${h}"><defs><linearGradient id="ag${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${grid}<polygon points="${xx(0)},${pt+ih} ${pts} ${xx(a.length-1)},${pt+ih}" fill="url(#ag${k})"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px ${col})"/><text x="${pl}" y="${h-4}" fill="#8b8b9e" font-size="10">${k==="online"?"since opened":"10 min ago"}</text><text x="${w-pr}" y="${h-4}" text-anchor="end" fill="#8b8b9e" font-size="10">now</text>${hit}</svg>`}
+
+/* ---------- views ---------- */
+function insight(){const D=S.devices,sc=D.filter(d=>d.deep),bad=sc.filter(d=>d.risk>=40).sort((a,b)=>b.risk-a.risk);
+ if(!D.length)return"Tap <b>Start</b> to map your network and score every device.";
+ if(!sc.length)return`<span class="hl">${D.length}</span> devices found. Scanning their software and vulnerabilities now.`;
+ if(bad.length){const t=bad[0],h=t.findings.find(f=>f.sev==="high"),why=t.vulns.some(v=>v.kev)?"it has a vulnerability attackers are actively exploiting":h?h.title.toLowerCase():"its risk score is "+t.risk;return`<span class="hl">${bad.length}</span> device${bad.length>1?"s need":" needs"} attention. Start with <a class="lk" data-ip="${esc(t.ip)}">${esc(title(t))}</a>: ${esc(why)}.`}
+ return`All <span class="hl">${sc.length}</span> scanned devices look healthy. Keep watching for new arrivals.`}
+function overview(){const D=S.devices,on=D.filter(d=>d.online),unr=S.alerts.filter(a=>!a.seen),hi=unr.filter(a=>a.sev==="high").length,rt=on.filter(d=>d.rtt!=null),avg=rt.length?rt.reduce((a,d)=>a+d.rtt,0)/rt.length:null,n24=D.filter(d=>d.first_seen&&now()-d.first_seen<86400).length,sc=D.filter(d=>d.deep),score=sc.length?Math.max(0,Math.round(100-sc.reduce((a,d)=>a+d.risk,0)/sc.length)):null,bad=sc.filter(d=>d.risk>=40).length;
+ const g=Array.from({length:6},()=>Array(7).fill(0)),sh=[0,0,0];S.alerts.forEach(a=>{const dt=new Date(a.ts*1000);g[Math.floor(dt.getHours()/4)][(dt.getDay()+6)%7]++;sh[Math.floor(dt.getHours()/8)]++});
+ const tot=sh.reduce((a,b)=>a+b,0),pc=sh.map(n=>tot?Math.round(n/tot*100):0),names=["Night","Day","Evening"],busy=tot?names[sh.indexOf(Math.max(...sh))]:null;
+ const cl=n=>n===0?"h0":n<3?"h1":n<6?"h2":"h3",types={};D.forEach(d=>types[d.dtype]=(types[d.dtype]||0)+1);const tk=Object.keys(types).sort((a,b)=>types[b]-types[a]),unk=types.unknown||0;
+ return`<div class="ov">
+ <div class="c kpi" data-go="devices"><h3>▤ Devices online</h3><button class="go">↗</button><div class="v">${on.length}</div><span class="chip ${n24?"up":"flat"}">${n24?"+"+n24+" new today":"no new today"}</span>${spark(T.map(t=>t.online),"#a78bfa")}</div>
+ <div class="c kpi" data-go="alerts"><h3>▲ Unread alerts</h3><button class="go">↗</button><div class="v">${unr.length}</div><span class="chip ${hi?"down":"up"}">${hi?hi+" serious":"all clear"}</span></div>
+ <div class="c kpi" data-go="devices"><h3>◔ Response time</h3><button class="go">↗</button><div class="v">${avg==null?"–":avg.toFixed(1)+" ms"}</div><span class="chip ${avg==null?"flat":avg<20?"up":"down"}">${avg==null?"not measured":avg<20?"healthy":"slow"}</span>${spark(T.map(t=>t.rtt),"#22d3ee")}</div>
+ <div class="c heat" data-go="alerts"><h3>Alert activity</h3><div class="lg"><span><i class="h0"></i>none</span><span><i class="h1"></i>1–2</span><span><i class="h2"></i>3–5</span><span><i class="h3"></i>6+</span></div>
+  <div class="hm">${g.map((r,i)=>`<small>${String(i*4).padStart(2,"0")}h</small>`+r.map(n=>`<i class="${cl(n)}" title="${n} alerts"></i>`).join("")).join("")}<span></span>${"MTWTFSS".split("").map(d=>`<small style="text-align:center">${d}</small>`).join("")}</div>
+  <div class="share"><i style="flex:${pc[0]||1};background:#8b5cf6"></i><i style="flex:${pc[1]||1};background:#a3e635"></i><i style="flex:${pc[2]||1};background:#ff5a3c"></i></div>
+  <div class="trio"><span><b>${pc[0]}%</b><small>Night</small></span><span><b>${pc[1]}%</b><small>Day</small></span><span><b>${pc[2]}%</b><small>Evening</small></span></div>
+  <div class="note"><b>Pattern:</b> ${busy?`most alerts arrive during the ${busy.toLowerCase()}.`:"no alerts recorded yet."}</div></div>
+ <div class="c chartc"><h3>${ctab==="online"?"Devices online":ctab==="cpu"?"Pi processor load":"Pi temperature"}<span class="tabs">${[["online","Devices"],["cpu","CPU"],["temp","Temp"]].map(([k,l])=>`<button data-ct="${k}" class="${ctab===k?"on":""}">${l}</button>`).join("")}</span></h3><div class="chart" data-k="${ctab}"></div></div>
+ <div class="c latest"><h3>Latest alerts<a class="mute" data-go="alerts" style="font-size:12px">View all →</a></h3>${S.alerts.slice(0,4).map(a=>`<div class="li" data-al="${a.id}"><i class="sv ${a.sev}"></i><div class="grow"><b>${esc(a.title)}</b><small>${esc(a.detail)}</small></div><small>${ago(a.ts).replace(" ago","")}</small></div>`).join("")||empty("No alerts yet. New devices and fake Wi-Fi will appear here.")}</div>
+ <div class="c insight"><span class="tag">✦ Insight</span><div class="tx">${insight()}</div>${segs(D.length?Math.round(sc.length/D.length*100):0)}</div>
+ <div class="c donutc"><h3>Devices by type</h3><div class="donut"><div class="dn">${donut(tk.map(k=>[types[k],TY[k][2]]))}<b>${D.length}<small>total</small></b></div><div class="lgd">${tk.map(k=>`<div><i style="background:${TY[k][2]}"></i>${TY[k][1]}<b>${Math.round(types[k]/D.length*100)}%</b></div>`).join("")||empty("No devices yet.")}${D.length?`<div class="note"><b>Note:</b> ${unk?unk+" unidentified. Run a full scan to improve guesses.":"Every device has a type guess. Phones rotate Bluetooth addresses, so they never trigger Bluetooth alerts."}</div>`:""}</div></div></div>
+ <div class="c gaugec" data-go="vulns"><h3>Security score</h3><div class="gz">${arc(score)}<div class="big">${score==null?"–":score+"%"}<small>${score==null?"not scanned yet":"average score"}</small></div></div><div class="trio" style="margin-top:6px"><span><b>${sc.length}/${D.length}</b><small>scanned</small></span><span><b class="${bad?"":""}" style="color:${bad?"#ff5a3c":"#a3e635"}">${bad}</b><small>at risk</small></span><span><b>${X?X.kev:0}</b><small>exploited</small></span></div></div>
+ </div>`}
+function devices(){const D=S.devices.filter(d=>{const l=lvl(d),f=flt.dev;return(f==="all"||(f==="online"&&d.online)||(f==="risk"&&(l==="critical"||l==="high"))||(f==="unscanned"&&!d.deep))&&(!flt.q||JSON.stringify([d.ip,d.hostname,d.make,d.model,d.os_name,d.mac]).toLowerCase().includes(flt.q))}).sort((a,b)=>b.risk-a.risk);
+ return`<div class="fl">${[["all","All"],["online","Online"],["risk","At risk"],["unscanned","Not scanned"]].map(([k,l])=>`<button data-f="dev" data-k="${k}" class="${flt.dev===k?"on":""}">${l}</button>`).join("")}<input id="q" placeholder="Search name, address, maker…" value="${esc(flt.q)}"></div>
+ <div class="c" style="padding:0"><div class="row h"><span>Device</span><span>Address</span><span>Connection</span><span>Risk</span><span>Ports</span><span>Seen</span><span></span></div>
+ ${D.map(d=>{const k=link(d);return`<div class="row cl" data-ip="${esc(d.ip)}"><div class="nm"><span class="ic" style="--c:${TY[d.dtype][2]}">${TY[d.dtype][0]}</span><div><b>${esc(title(d))}</b><small>${esc(sub(d))}</small></div></div><div class="mono">${esc(d.ip)}<small>${esc(d.mac||"")}</small></div><div><span class="dot ${k.l}"></span>${d.online?esc(k.t):"offline"}</div><div>${rbar(d)}</div><div>${d.ports.filter(p=>p.status!=="gone").length}</div><div class="mute">${d.online?"now":ago(d.last_seen)}</div><span class="chev">›</span></div>`}).join("")||empty("No devices match.")}</div>`}
+function alerts(){const A=S.alerts,cnt=s=>A.filter(a=>a.sev===s).length,L=A.filter(a=>flt.al==="all"||a.sev===flt.al);
+ return`<div class="g3 sm" style="margin-bottom:12px">${[["high","Serious",LV.critical],["med","Medium",LV.high],["low","Low",LV.low]].map(([k,l,c])=>`<div class="c"><h3>${l}</h3><div style="font-size:30px;font-weight:600;color:${c}">${cnt(k)}</div></div>`).join("")}</div>
+ <div class="fl">${[["all","All"],["high","Serious"],["med","Medium"],["low","Low"]].map(([k,l])=>`<button data-f="al" data-k="${k}" class="${flt.al===k?"on":""}">${l}</button>`).join("")}<button data-ack="1" style="margin-left:auto">Mark all read</button></div>
+ <div class="c" style="padding:0">${L.map(a=>`<div class="row al cl" data-al="${a.id}"><i class="sv ${a.sev}"></i><div class="grow"><b>${a.seen?"":'<span style="color:#a78bfa">● </span>'}${esc(a.title)}</b><small>${esc(a.detail)}</small></div><div>${a.mitre?pill(a.mitre,"#a78bfa"):""}</div><div class="mute">${ago(a.ts).replace(" ago","")}</div><span class="chev">›</span></div>`).join("")||empty("No alerts.")}</div>`}
+function wireless(){if(!W)return empty("Scanning nearby networks…");if(W.error)return`<div class="c">${empty(esc(W.error))}</div>`;const N=W.networks,B=X?X.ble:[],bs=X?X.ble_status:{},ok=bs.last&&now()-bs.last<90;
+ const ch=b=>{const c={};N.filter(n=>n.band===b).forEach(n=>c[n.channel]=(c[n.channel]||0)+1);const ks=Object.keys(c).sort((a,b)=>a-b),m=Math.max(1,...Object.values(c));return`<div><b>${b}</b> <span class="mute">${N.filter(n=>n.band===b).length} networks per channel</span><div class="bars">${ks.map(k=>`<div>${c[k]}<i style="height:${c[k]/m*80}%;background:linear-gradient(${b==="5 GHz"?"#22d3ee,#0e7490":"#a78bfa,#6d28d9"})"></i>${k}</div>`).join("")||empty("none")}</div></div>`};
+ return`<div class="g2"><div class="stack"><div class="c"><h3>Channel usage</h3>${ch("2.4 GHz")}${ch("5 GHz")}</div>
+ <div class="c" style="padding:0"><h3 style="padding:14px 16px 0">Networks</h3>${N.map(n=>`<div class="row ap"><div class="grow"><b>${esc(n.ssid||"(hidden)")}</b><small class="mono">${esc(n.bssid)}</small></div><div>${pill(n.band,n.band==="5 GHz"?"#22d3ee":"#a78bfa")}</div><div>ch ${n.channel}</div><div><span class="rb"><i style="width:${n.signal}%;background:#a78bfa"></i></span>${n.signal}%</div><div>${n.flag==="rogue"?pill("possible fake",LV.critical):n.flag==="alike"?pill("look-alike",LV.high):n.trusted?pill("trusted",LV.low):""} ${n.risk==="open"?pill("open",LV.high):n.risk==="weak"?pill("weak",LV.high):""}</div>${n.ssid?`<button class="btn ${n.flag==="rogue"?"pri":""}" data-trust="${n.flag==="rogue"?1:n.trusted?0:1}" data-ssid="${esc(n.ssid)}">${n.flag==="rogue"?"This is mine":n.trusted?"Untrust":"Trust"}</button>`:"<span></span>"}</div>`).join("")||empty("No networks found.")}</div></div>
+ <div class="c" style="padding:0"><h3 style="padding:14px 16px 0">Bluetooth <span class="pl" style="--c:${ok?LV.low:LV.critical}">${ok?"ESP32 online":esc(bs.err||"sensor not seen")}</span></h3>${B.map(b=>`<div class="row" style="grid-template-columns:2fr 1fr 1fr auto"><div class="grow"><b>${esc(b.name||"(no name)")}</b><small class="mono">${esc(b.mac)}</small></div><div>${pill(b.atype===0?"public":"random",b.atype===0?"#22d3ee":"#5a5a6e")}</div><div><span class="rb"><i style="width:${Math.max(0,Math.min(100,(b.rssi||-100)+100))}%;background:#22d3ee"></i></span>${b.rssi??""}</div><button class="btn" data-ble="${esc(b.mac)}" data-t="${b.trusted?0:1}">${b.trusted?"Untrust":"Trust"}</button></div>`).join("")||empty("No Bluetooth devices yet. Plug in the ESP32 and tap Start.")}</div></div>`}
+function vulns(){const V=S.devices.flatMap(d=>d.vulns.map(v=>({...v,d}))).sort((a,b)=>(b.kev||0)-(a.kev||0)||(b.epss||0)-(a.epss||0)||b.cvss-a.cvss),i=X?X.intel:{},c={};S.alerts.forEach(a=>a.mitre&&(c[a.mitre]=(c[a.mitre]||0)+1));
+ return`<div class="g3" style="margin-bottom:12px"><div class="c"><h3>Exploited in the wild</h3><div style="font-size:34px;font-weight:600;color:${X&&X.kev?LV.critical:LV.low}">${X?X.kev:0}</div><small>findings on CISA’s exploited list</small></div>
+ <div class="c"><h3>Intelligence feed</h3><div>${i.updated?"Updated "+ago(i.updated):"Not updated yet"}</div><small>${i.err?esc(i.err):(S.internet?"Refreshes every 12 hours":"Offline, using "+S.cached+" cached entries")}</small></div>
+ <div class="c"><h3>ATT&amp;CK techniques seen</h3>${Object.entries(c).map(([t,n])=>`<div class="li" style="cursor:default"><span class="mono">${t}</span><span class="grow mute">${esc(MITRE[t]||"")}</span><b>${n}</b></div>`).join("")||'<small>None yet</small>'}</div></div>
+ <div class="c" style="padding:0"><div class="row vl h"><span>Score</span><span>Vulnerability</span><span>Device</span><span>Exploit chance</span><span></span></div>${V.slice(0,60).map(v=>`<div class="row vl cl" data-ip="${esc(v.d.ip)}"><b style="color:${v.cvss>=9?LV.critical:v.cvss>=7?LV.high:LV.medium}">${v.cvss.toFixed(1)}</b><div><b>${esc(v.vid)}</b> ${v.kev?pill("exploited",LV.critical):""}</div><div>${esc(title(v.d))}</div><div><span class="rb"><i style="width:${(v.epss||0)*100}%;background:#ffa23a"></i></span>${v.epss!=null?(v.epss*100).toFixed(1)+"%":"–"}</div><span class="chev">›</span></div>`).join("")||empty("No vulnerabilities matched yet. They appear after the first full pass.")}</div>`}
+function system(){const h=X?X.health:{},g=(n,v,u,w)=>`<div class="c"><h3>${n}</h3><div class="gz">${arc(v==null?null:v>=w?15:100-v)}<div class="big">${v==null?"–":v+u}</div></div></div>`;
+ const ids=X?X.ids:{},bs=X?X.ble_status:{},ok=bs.last&&now()-bs.last<90,row=(n,good,t)=>`<div class="li" style="cursor:default"><span class="dot ${good?"Good":"Poor"}"></span><span class="grow">${n}</span><span class="mute">${esc(t)}</span></div>`;
+ return`<div class="g4" style="margin-bottom:12px">${g("Processor",h.cpu,"%",90)}${g("Memory",h.ram,"%",90)}${g("Temperature",h.temp,"°C",80)}${g("Storage",h.disk,"%",90)}</div>
+ <div class="g2"><div class="c" style="height:230px"><h3>Pi processor load</h3><div class="chart" data-k="cpu"></div></div><div class="c" style="height:230px"><h3>Pi temperature</h3><div class="chart" data-k="temp"></div></div></div>
+ <div class="g3" style="margin-top:12px"><div class="c"><h3>Sensors</h3>${row("ESP32 Bluetooth",ok,ok?"online":bs.err||"offline")}${row("Network detector",ids.running,ids.running?ids.iface:ids.err||"stopped")}${row("Scanner",S.monitor.running,S.monitor.running?"watching":"stopped")}</div>
+ <div class="c"><h3>Wazuh forwarding</h3>${row("Syslog",X&&X.forwarding,X&&X.forwarding?"on":"off")}${row("Buffered events",!(X&&X.outbox),X?X.outbox:0)}<small style="margin-top:6px">Events are always saved to logs/events.jsonl.</small></div>
+ <div class="c"><h3>Data</h3><a class="btn" href="/api/export" download>Export inventory</a> <a class="btn" href="/api/backup" download>Back up</a><small style="margin-top:8px">Risk score: +40 exploited CVE, up to +30 severity, +15 exploit chance, findings, +10 if not allowed.</small></div></div>`}
+
+
+/* ---------- small touchscreen views: fit one screen, paged lists ---------- */
+let fit=(()=>{try{return JSON.parse(localStorage.getItem("fit"))||{r:0,b:0}}catch(e){return{r:0,b:0}}})();
+function applyFit(){const sm=innerWidth<=520||innerHeight<=340,ar=sm?Math.max(0,innerWidth-screen.width):0,ab=sm?Math.max(0,innerHeight-screen.height):0;
+ document.documentElement.style.setProperty("--fr",(fit.r+ar)+"px");document.documentElement.style.setProperty("--fb",(fit.b+ab)+"px")}
+applyFit();
+let SM=false,pg={devices:0,alerts:0,wifi:0,ble:0,vulns:0},wtab="wifi";
+function page(key,arr,extra,mid){const per=Math.max(3,Math.floor((innerHeight-95-(extra||0))/45)),pages=Math.max(1,Math.ceil(arr.length/per));pg[key]=Math.min(Math.max(pg[key]||0,0),pages-1);
+ return{items:arr.slice(pg[key]*per,pg[key]*per+per),bar:`<div class="pgr"><button class="btn" data-pg="${key}" data-d="-1">‹ Prev</button>${mid||""}<span class="mute">${pg[key]+1} / ${pages}</span><button class="btn" data-pg="${key}" data-d="1">Next ›</button></div>`}}
+function ovS(){const D=S.devices,on=D.filter(d=>d.online),unr=S.alerts.filter(a=>!a.seen),hi=unr.filter(a=>a.sev==="high").length,rt=on.filter(d=>d.rtt!=null),avg=rt.length?rt.reduce((a,d)=>a+d.rtt,0)/rt.length:null,n24=D.filter(d=>d.first_seen&&now()-d.first_seen<86400).length,sc=D.filter(d=>d.deep),score=sc.length?Math.max(0,Math.round(100-sc.reduce((a,d)=>a+d.risk,0)/sc.length)):null,bad=sc.filter(d=>d.risk>=40).length;
+ const k=(go,t,v,chip)=>`<div class="c kpi" data-go="${go}"><h3>${t}</h3><div class="v">${v}</div>${chip}</div>`;
+ return`<div class="vw ovs">${k("devices","▤ Devices online",on.length,`<span class="chip ${n24?"up":"flat"}">${n24?"+"+n24+" new":"no new"}</span>`)}${k("alerts","▲ Unread alerts",unr.length,`<span class="chip ${hi?"down":"up"}">${hi?hi+" serious":"all clear"}</span>`)}${k("devices","◔ Response",avg==null?"–":avg.toFixed(1)+" ms",`<span class="chip ${avg==null?"flat":avg<20?"up":"down"}">${avg==null?"n/a":avg<20?"healthy":"slow"}</span>`)}
+ <div class="c gaugec" data-go="vulns"><h3>Security score</h3><div class="gz">${arc(score)}<div class="big">${score==null?"–":score+"%"}</div></div><div class="trio"><span><b>${sc.length}/${D.length}</b><small>scanned</small></span><span><b style="color:${bad?"#ff5a3c":"#a3e635"}">${bad}</b><small>at risk</small></span></div></div>
+ <div class="c alc"><h3>Latest alerts<a class="mute" data-go="alerts">All →</a></h3>${S.alerts.slice(0,3).map(a=>`<div class="li" data-al="${a.id}"><i class="sv ${a.sev}"></i><div class="grow"><b>${esc(a.title)}</b><small>${esc(a.detail)}</small></div><small>${ago(a.ts).replace(" ago","")}</small></div>`).join("")||empty("No alerts yet.")}</div></div>`}
+function devS(){const p=page("devices",[...S.devices].sort((a,b)=>b.risk-a.risk));return`<div class="vw col"><div class="sl">${p.items.map(d=>`<div class="srow" data-ip="${esc(d.ip)}"><span class="ic" style="--c:${TY[d.dtype][2]}">${TY[d.dtype][0]}</span><div class="grow"><b>${esc(title(d))}</b><small>${esc(d.ip)} · ${esc(sub(d))}</small></div><div>${rbar(d)}</div></div>`).join("")||empty("No devices yet. Tap Start.")}</div>${p.bar}</div>`}
+function alS(){const p=page("alerts",S.alerts,0,'<button class="btn" data-ack="1">Read all</button>');return`<div class="vw col"><div class="sl">${p.items.map(a=>`<div class="srow" data-al="${a.id}"><i class="sv ${a.sev}"></i><div class="grow"><b>${a.seen?"":"● "}${esc(a.title)}</b><small>${esc(a.detail)}</small></div><small>${ago(a.ts).replace(" ago","")}</small></div>`).join("")||empty("No alerts yet.")}</div>${p.bar}</div>`}
+function wlS(){const tabs=`<div class="fl"><button data-wt="wifi" class="${wtab==="wifi"?"on":""}">Wi-Fi</button><button data-wt="ble" class="${wtab==="ble"?"on":""}">Bluetooth</button></div>`;
+ if(wtab==="wifi"){if(!W)return`<div class="vw col">${tabs}${empty("Scanning…")}</div>`;if(W.error)return`<div class="vw col">${tabs}${empty(esc(W.error))}</div>`;const p=page("wifi",W.networks,34);
+  return`<div class="vw col">${tabs}<div class="sl">${p.items.map(n=>`<div class="srow"><div class="grow"><b>${esc(n.ssid||"(hidden)")}</b><small>${n.band} · ch ${n.channel} · ${n.signal}% · ${esc(n.risk==="ok"?n.security:n.risk)}</small></div>${n.flag==="rogue"?pill("fake",LV.critical):n.flag==="alike"?pill("look-alike",LV.high):""}${n.ssid?`<button class="btn sb" data-trust="${n.flag==="rogue"?1:n.trusted?0:1}" data-ssid="${esc(n.ssid)}">${n.flag==="rogue"?"Mine":n.trusted?"Untrust":"Trust"}</button>`:""}</div>`).join("")||empty("None found.")}</div>${p.bar}</div>`}
+ const B=X?X.ble:[],p=page("ble",B,34);return`<div class="vw col">${tabs}<div class="sl">${p.items.map(b=>`<div class="srow"><div class="grow"><b>${esc(b.name||"(no name)")}</b><small>${esc(b.mac)} · ${b.atype===0?"public":"random"} · ${b.rssi??""} dBm</small></div><button class="btn sb" data-ble="${esc(b.mac)}" data-t="${b.trusted?0:1}">${b.trusted?"Untrust":"Trust"}</button></div>`).join("")||empty("No Bluetooth devices yet.")}</div>${p.bar}</div>`}
+function vuS(){const V=S.devices.flatMap(d=>d.vulns.map(v=>({...v,d}))).sort((a,b)=>(b.kev||0)-(a.kev||0)||(b.epss||0)-(a.epss||0)||b.cvss-a.cvss),p=page("vulns",V);return`<div class="vw col"><div class="sl">${p.items.map(v=>`<div class="srow" data-ip="${esc(v.d.ip)}"><b style="color:${v.cvss>=9?LV.critical:v.cvss>=7?LV.high:LV.medium};width:30px;flex:none">${v.cvss.toFixed(1)}</b><div class="grow"><b>${esc(v.vid)}</b><small>${esc(title(v.d))}</small></div>${v.kev?pill("exploited",LV.critical):""}</div>`).join("")||empty("No vulnerabilities matched yet.")}</div>${p.bar}</div>`}
+function syS(){const h=X?X.health:{},g=(n,v,u,w)=>`<div class="c"><h3>${n}</h3><div class="gz">${arc(v==null?null:v>=w?15:100-v)}<div class="big">${v==null?"–":v+u}</div></div></div>`,ids=X?X.ids:{},bs=X?X.ble_status:{},ok=bs.last&&now()-bs.last<90,r=(n,good,t)=>`<div class="li" style="padding:3px 2px"><span class="dot ${good?"Good":"Poor"}"></span><span class="grow">${n}</span><span class="mute">${esc(t)}</span></div>`,fr=(n,k)=>`<div class="li" style="padding:2px"><span class="grow">${n}</span><button class="btn sb" data-fit="${k}" data-d="-4">−</button><b style="min-width:22px;text-align:center">${fit[k]}</b><button class="btn sb" data-fit="${k}" data-d="4">+</button></div>`;
+ return`<div class="vw sys">${g("CPU",h.cpu,"%",90)}${g("Memory",h.ram,"%",90)}${g("Temp",h.temp,"°",80)}${g("Disk",h.disk,"%",90)}<div class="c ch2"><h3>CPU load</h3><div class="chart" data-k="cpu"></div></div><div class="c sn2"><h3>Sensors</h3>${r("ESP32 Bluetooth",ok,ok?"online":bs.err||"offline")}${r("Network detector",ids.running,ids.running?"on":ids.err||"off")}${fr("Extra right","r")}${fr("Extra bottom","b")}<small>Screen ${screen.width}×${screen.height} · window ${innerWidth}×${innerHeight}</small></div></div>`}
+const VS={overview:ovS,devices:devS,alerts:alS,wireless:wlS,vulns:vuS,system:syS};
+
+/* ---------- detail panels ---------- */
+function devPanel(d){const l=lvl(d),k=link(d),[ico,lab,col]=TY[d.dtype],H=(X?X.history:[]).filter(h=>h.ip===d.ip),ports=d.ports.filter(p=>p.status!=="gone");
+ const dl=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:"";
+ return`<button class="btn x" data-close="1">Close</button><div class="hd">${ring(d.risk,LV[l],d.deep?d.risk:"–")}<div style="min-width:0"><h2>${esc(title(d))}</h2><div class="mute">${esc(sub(d))}</div><div style="margin-top:6px">${pill(lab,col)} ${pill(d.online?"online":"offline",d.online?LV.low:"#5a5a6e")} ${pill(l,LV[l])} ${d.is_gateway?pill("your router","#22d3ee"):""} ${d.allowed?pill("allowed",LV.low):""}</div></div></div>
+ <div class="stats"><div><b>${d.deep?d.risk:"–"}</b><small>risk</small></div><div><b>${d.rtt==null?"–":d.rtt.toFixed(0)}</b><small>ms latency</small></div><div><b>${ports.length}</b><small>open ports</small></div><div><b>${d.vulns.length}</b><small>CVEs</small></div></div>
+ <h4>Identity</h4><dl>${dl("Address",`<span class="mono">${esc(d.ip)}</span>`)}${dl("Hardware address",d.mac&&`<span class="mono">${esc(d.mac)}</span>`)}${dl("Maker",esc(d.make))}${dl("Model",esc(d.model))}${dl("System",d.os_name&&esc(d.os_name)+(d.os_acc?` <span class="mute">(${d.os_acc}% match)</span>`:""))}${dl("First seen",d.first_seen?ago(d.first_seen):"")}${dl("Last seen",d.online?"online now":ago(d.last_seen))}</dl>
+ <p class="mute" style="font-size:12px">Maker, model and system are best guesses from the hardware address, device name, Bonjour announcements and network fingerprints.</p>
+ <h4>Connection to the Pi</h4><div class="ex"><span class="dot ${k.l}"></span>${k.l==="Poor"&&d.rtt==null?"No ping reply":esc(k.l+", "+k.t)}<div style="margin-top:8px"><span class="rb" style="width:100%"><i style="width:${d.rtt==null?0:Math.min(100,d.rtt)}%;background:${k.l==="Poor"?LV.critical:k.l==="Fair"?LV.high:LV.low}"></i></span></div><small>Jitter ${d.jitter!=null?d.jitter.toFixed(1)+" ms":"–"} · packet loss ${d.loss!=null?d.loss+"%":"–"}. The Pi cannot see this device’s Wi-Fi signal strength.</small></div>
+ <h4>Software and open ports</h4>${d.ports.map(p=>`<div class="it"><span class="mono">${p.port}/${p.proto}</span> <b>${esc(p.service)}</b> <span class="mute">${esc(p.version)}</span> ${p.status==="new"?pill("new",LV.high):p.status==="gone"?pill("closed","#5a5a6e"):""}${p.extra?`<small>${esc(p.extra)}</small>`:""}</div>`).join("")||'<div class="mute">Not scanned yet.</div>'}
+ <h4>Findings</h4>${d.findings.map(f=>`<div class="ex">${pill(f.sev==="med"?"medium":f.sev,sevc(f.sev))} <b>${esc(f.title)}</b><small style="margin-top:4px">${esc(f.detail)}</small></div>`).join("")||`<div class="mute">${d.deep?"Nothing flagged.":"Not scanned yet."}</div>`}
+ <h4>Known vulnerabilities</h4>${d.vulns.slice(0,15).map(v=>`<div class="it"><b style="color:${v.cvss>=9?LV.critical:v.cvss>=7?LV.high:LV.medium}">${v.cvss.toFixed(1)}</b> <a href="https://nvd.nist.gov/vuln/detail/${esc(v.vid)}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(v.vid)}</a> ${v.kev?pill("exploited",LV.critical):""}<small>port ${v.port}${v.epss!=null?" · exploit chance "+(v.epss*100).toFixed(1)+"%":""}</small></div>`).join("")||`<div class="mute">${d.vuln_checked?"None matched.":"Not checked yet."}</div>`}
+ <h4>Timeline</h4><div class="tl">${H.map(h=>`<div><b>${esc(h.kind)} changed</b> <small style="display:inline">${ago(h.ts)} · ${esc(h.old||"none")} → ${esc(h.new)}</small></div>`).join("")}${d.first_seen?`<div><b>First seen</b> <small style="display:inline">${ago(d.first_seen)}</small></div>`:""}</div>
+ ${d.mac?`<div style="margin-top:18px"><button class="btn ${d.allowed?"":"pri"}" data-allow="${esc(d.mac)}" data-a="${d.allowed?0:1}">${d.allowed?"Remove from allowlist":"Allow this device"}</button></div>`:""}`}
+function alPanel(a){const w=WHY[a.kind]||["Something changed on your network.","Review the details."],ip=(a.title+" "+a.detail).match(/\b\d{1,3}(?:\.\d{1,3}){3}\b/),d=ip&&S.devices.find(x=>x.ip===ip[0]),t=a.mitre;
+ return`<button class="btn x" data-close="1">Close</button><div>${pill(a.sev==="med"?"medium":a.sev,sevc(a.sev))} ${pill(a.kind.replace("_"," "),"#8b8b9e")}</div><h2 style="margin-top:10px">${esc(a.title)}</h2><div class="mute">${new Date(a.ts*1000).toLocaleString()} · ${ago(a.ts)}</div>
+ <h4>What happened</h4><div class="ex">${esc(a.detail)}</div><h4>Why it matters</h4><div>${esc(w[0])}</div><h4>What to do</h4><div class="ex">${esc(w[1])}</div>
+ ${t?`<h4>MITRE ATT&amp;CK</h4><a class="ex" style="display:block" href="https://attack.mitre.org/techniques/${t.replace(".","/")}/" target="_blank" rel="noopener"><b>${t}</b> ${esc(MITRE[t]||"")} <span class="mute">↗</span></a>`:""}
+ ${d?`<h4>Related device</h4><div class="ex li" data-ip="${esc(d.ip)}"><span class="ic" style="--c:${TY[d.dtype][2]}">${TY[d.dtype][0]}</span><div class="grow"><b>${esc(title(d))}</b><small>${esc(d.ip)} · risk ${d.deep?d.risk:"–"}</small></div><span class="chev">›</span></div>`:""}
+ <div style="margin-top:18px"><button class="btn pri" data-ack="1">Mark all as read</button></div><small style="margin-top:14px">Event key: ${esc(a.key)}</small>`}
+
+/* ---------- render ---------- */
+function draw(){if(!S)return;SM=innerWidth<=520||innerHeight<=340;document.body.classList.toggle("sm",SM);applyFit();const m=S.monitor,hadQ=document.activeElement&&document.activeElement.id==="q",unr=S.alerts.filter(a=>!a.seen).length,V={overview,devices,alerts,wireless,vulns,system};
+ $("#nav").innerHTML=NAV.map(([k,i,l])=>`<button data-v="${k}" class="${view===k?"on":""}">${i}<span class="nl"> ${l}</span>${k==="alerts"&&unr?` <b style="color:${view===k?"#d33":"#ff5a3c"}">${unr}</b>`:""}</button>`).join("");
+ $("#st").className="st"+(m.running?" on":"");$("#st em").textContent=m.phase;
+ const sb={overview:"Network overview",devices:"Devices",alerts:"Alerts",wireless:"Wi-Fi and Bluetooth",vulns:"Vulnerabilities",system:"System health"}[view];
+ $("#main").innerHTML=`<div class="tb"><div><h1>${sb}</h1><p>${m.running?(m.phase==="Watching"?`Watching since ${clk(m.since)} · ${m.cycles} checks`:esc(m.phase)):"Monitoring is stopped"}${m.error?" · "+esc(m.error):""}</p></div><button class="cta ${m.running?"stop":""}" id="go">${m.running?"Stop":"Start"}</button></div>`+(SM?VS:V)[view]();
+ document.querySelectorAll(".chart").forEach(chart);
+ const d=sel&&S.devices.find(x=>x.ip===sel),a=selA&&S.alerts.find(x=>x.id===selA);
+ if(d||a){const old=$("#dsc"),sc0=old?old.scrollTop:0,ph=d?devPanel(d):alPanel(a);$("#dr").innerHTML=SM?'<div class="dbar"><button class="btn" data-close="1">✕ Close</button><span class="sp"></span><button class="btn" data-sc="-1">▲</button><button class="btn" data-sc="1">▼</button></div><div class="dsc" id="dsc">'+ph+"</div>":ph;if(SM&&$("#dsc"))$("#dsc").scrollTop=sc0;$("#dr").classList.add("on");$("#bk").classList.add("on")}else{$("#dr").classList.remove("on");$("#bk").classList.remove("on")}
+ if(hadQ){const q=$("#q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}}
+function maybe(){const j=JSON.stringify([S,X,W,view,ctab,sel,selA,flt,T.length,pg,wtab,innerWidth,innerHeight,fit]);if(j!==sig){sig=j;draw()}}
+function tick(){if(S&&now()-lastT>9){lastT=now();const on=S.devices.filter(d=>d.online),r=on.filter(d=>d.rtt!=null);T.push({online:on.length,rtt:r.length?+(r.reduce((a,d)=>a+d.rtt,0)/r.length).toFixed(1):0});if(T.length===1)T.push({...T[0]});T=T.slice(-60)}}
+const loop=(u,f,ms)=>{const run=async()=>{try{f(await(await fetch(u)).json());tick();maybe()}catch(e){$("#st em").textContent="Reconnecting…"}setTimeout(run,ms)};run()};
+loop("/api/state",j=>S=j,3000);loop("/api/soc",j=>X=j,5000);loop("/api/wifi",j=>W=j,10000);
+addEventListener("resize",()=>{clearTimeout(window._r);window._r=setTimeout(()=>document.querySelectorAll(".chart").forEach(chart),150)});
+document.addEventListener("input",e=>{if(e.target.id==="q"){flt.q=e.target.value.toLowerCase();maybe()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){sel=selA=null;maybe()}});
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("click",async e=>{const t=e.target,c=s=>t.closest(s);if(c("a[href]"))return;
+ let n;
+ if(n=c("#nav button")){view=n.dataset.v;sel=selA=null}
+ else if(c("[data-close]")||t.id==="bk"){sel=selA=null}
+ else if(n=c("[data-pg]")){pg[n.dataset.pg]=(pg[n.dataset.pg]||0)+ +n.dataset.d}
+ else if(n=c("[data-wt]")){wtab=n.dataset.wt;pg.wifi=pg.ble=0}
+ else if(n=c("[data-fit]")){fit[n.dataset.fit]=Math.max(0,Math.min(60,fit[n.dataset.fit]+ +n.dataset.d));try{localStorage.setItem("fit",JSON.stringify(fit))}catch(e){}applyFit()}
+ else if(n=c("[data-sc]")){const q=$("#dsc");if(q)q.scrollBy({top:+n.dataset.sc*130,behavior:"smooth"});return}
+ else if(c("#go")){c("#go").disabled=true;await post("/api/monitor",{action:S.monitor.running?"stop":"start"});setTimeout(()=>fetch("/api/state").then(r=>r.json()).then(j=>{S=j;maybe()}),400)}
+ else if(n=c("[data-ct]")){ctab=n.dataset.ct}
+ else if(n=c("[data-f]")){flt[n.dataset.f]=n.dataset.k}
+ else if(n=c("[data-trust]")){await post("/api/wifi/trust",{ssid:n.dataset.ssid,trusted:n.dataset.trust==="1"});W=await(await fetch("/api/wifi")).json()}
+ else if(n=c("[data-ble]")){await post("/api/ble/trust",{mac:n.dataset.ble,trusted:n.dataset.t==="1"})}
+ else if(n=c("[data-allow]")){await post("/api/device/allow",{mac:n.dataset.allow,allow:n.dataset.a==="1"});S=await(await fetch("/api/state")).json()}
+ else if(c("[data-ack]")){await post("/api/alerts/ack");S=await(await fetch("/api/state")).json()}
+ else if(n=c("[data-ip]")){sel=n.dataset.ip;selA=null}
+ else if(n=c("[data-al]")){selA=+n.dataset.al;sel=null}
+ else if(n=c("[data-go]")){view=n.dataset.go}
+ maybe()});
+
+document.addEventListener("selectstart",e=>{if(SM)e.preventDefault()});
+document.addEventListener("dragstart",e=>e.preventDefault());
+let ds=null;
+document.addEventListener("pointerdown",e=>{const q=e.target.closest(".dsc");if(q&&!e.target.closest("button,a"))ds={q,y:e.clientY,t:q.scrollTop}});
+document.addEventListener("pointermove",e=>{if(ds)ds.q.scrollTop=ds.t-(e.clientY-ds.y)});
+document.addEventListener("pointerup",()=>{ds=null});
+addEventListener("resize",()=>{applyFit();sig="";maybe()});
+</script>
+</body>
+</html>

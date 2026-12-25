@@ -1,0 +1,12 @@
+# runtime data: real devices, alerts and network details. Never commit these.
+*.db
+*.db-journal
+logs/
+config.json
+# python
+venv/
+__pycache__/
+*.pyc
+# firefox kiosk profile and misc
+.scanner-kiosk/
+.DS_Store
